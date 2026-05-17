@@ -1,65 +1,193 @@
-import Image from "next/image";
+﻿"use client";
+
+import { useEffect, useState } from "react";
+import storiesData from "@/data/stories.json";
+import { CharacterHistory } from "@/components/CharacterHistory";
+import { CharacterSelect } from "@/components/CharacterSelect";
+import { ConversationScreen } from "@/components/ConversationScreen";
+import { LevelSelect } from "@/components/LevelSelect";
+import { PhaseContext } from "@/components/PhaseContext";
+import { PhasesScreen } from "@/components/PhasesScreen";
+import { ScenarioSelect } from "@/components/ScenarioSelect";
+import {
+  clearProfile,
+  getProfile,
+  saveProfile,
+  updatePhaseProgress,
+} from "@/lib/storage";
+import type {
+  AppStep,
+  Character,
+  EnglishLevel,
+  Phase,
+  Scenario,
+  UserProfile,
+} from "@/lib/types";
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  const [step, setStep] = useState<AppStep | null>(null);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [selectedLevel, setSelectedLevel] = useState<EnglishLevel>("beginner");
+  const [selectedScenario, setSelectedScenario] = useState<Scenario | null>(null);
+  const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
+  const [selectedPhase, setSelectedPhase] = useState<Phase | null>(null);
+
+  const scenarios = (storiesData as unknown as { scenarios: Scenario[] }).scenarios;
+
+  useEffect(() => {
+    const saved = getProfile();
+    if (saved && saved.characterId) {
+      const scenario = scenarios.find((s) => s.id === saved.scenarioId) ?? null;
+      const character = scenario?.characters.find((c) => c.id === saved.characterId) ?? null;
+      if (scenario && character) {
+        setProfile(saved);
+        setSelectedLevel(saved.level);
+        setSelectedScenario(scenario);
+        setSelectedCharacter(character);
+        setStep("phases");
+        return;
+      }
+    }
+    clearProfile();
+    setStep("level-select");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleLevelSelect = (level: EnglishLevel) => {
+    setSelectedLevel(level);
+    // Filter scenarios for this level and auto-advance if only one
+    const levelScenarios = scenarios.filter((s) => s.level === level && s.available);
+    if (levelScenarios.length === 1) {
+      setSelectedScenario(levelScenarios[0]);
+      // Auto-advance to character-select (or character-history if single character)
+      if (levelScenarios[0].characters.length === 1) {
+        setSelectedCharacter(levelScenarios[0].characters[0]);
+        setStep("character-history");
+      } else {
+        setStep("character-select");
+      }
+    } else {
+      setStep("scenario-select");
+    }
+  };
+
+  const handleScenarioSelect = (scenario: Scenario) => {
+    setSelectedScenario(scenario);
+    setStep("character-select");
+  };
+
+  const handleCharacterSelect = (character: Character) => {
+    setSelectedCharacter(character);
+    setStep("character-history");
+  };
+
+  const handleCharacterContinue = () => {
+    const newProfile: UserProfile = {
+      level: selectedLevel,
+      scenarioId: selectedScenario!.id,
+      characterId: selectedCharacter!.id,
+      phaseProgress: {},
+      savedAt: new Date().toISOString(),
+    };
+    saveProfile(newProfile);
+    setProfile(newProfile);
+    setStep("phases");
+  };
+
+  const handleSelectPhase = (phase: Phase) => {
+    setSelectedPhase(phase);
+    setStep("phase-context");
+  };
+
+  const handleConversationComplete = () => {
+    if (selectedPhase) {
+      updatePhaseProgress(selectedPhase.id, true);
+      setProfile((prev) =>
+        prev
+          ? {
+              ...prev,
+              phaseProgress: { ...prev.phaseProgress, [selectedPhase.id]: true },
+            }
+          : prev
+      );
+    }
+    setStep("phases");
+  };
+
+  const handleChangeScenario = () => {
+    clearProfile();
+    setProfile(null);
+    setSelectedScenario(null);
+    setSelectedCharacter(null);
+    setStep("level-select");
+  };
+
+  if (step === null) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-zinc-950">
+        <div className="w-8 h-8 border-2 border-zinc-600 border-t-zinc-200 rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (step === "level-select") {
+    return <LevelSelect onSelect={handleLevelSelect} />;
+  }
+
+  if (step === "scenario-select") {
+    const levelScenarios = scenarios.filter((s) => s.level === selectedLevel && s.available);
+    return <ScenarioSelect scenarios={levelScenarios} onSelect={handleScenarioSelect} />;
+  }
+
+  if (step === "character-select" && selectedScenario) {
+    return <CharacterSelect scenario={selectedScenario} onSelect={handleCharacterSelect} />;
+  }
+
+  if (step === "character-history" && selectedScenario && selectedCharacter) {
+    return (
+      <CharacterHistory
+        scenario={selectedScenario}
+        character={selectedCharacter}
+        onContinue={handleCharacterContinue}
+        onBack={() => setStep("character-select")}
+      />
+    );
+  }
+
+  if (step === "phases" && selectedScenario && selectedCharacter && profile) {
+    return (
+      <PhasesScreen
+        scenario={selectedScenario}
+        character={selectedCharacter}
+        profile={profile}
+        onSelectPhase={handleSelectPhase}
+        onChangeScenario={handleChangeScenario}
+        onShowCharacter={() => setStep("character-history")}
+      />
+    );
+  }
+
+  if (step === "phase-context" && selectedPhase) {
+    return (
+      <PhaseContext
+        phase={selectedPhase}
+        onStart={() => setStep("conversation")}
+        onBack={() => setStep("phases")}
+      />
+    );
+  }
+
+  if (step === "conversation" && selectedPhase && selectedCharacter) {
+    return (
+      <ConversationScreen
+        phase={selectedPhase}
+        character={selectedCharacter}
+        level={selectedLevel}
+        onComplete={handleConversationComplete}
+        onBack={() => setStep("phase-context")}
+      />
+    );
+  }
+
+  return <LevelSelect onSelect={handleLevelSelect} />;
 }

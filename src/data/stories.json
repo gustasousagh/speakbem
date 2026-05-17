@@ -1,0 +1,222 @@
+{
+  "scenarios": [
+    {
+      "id": "beginner-daily",
+      "name": "Daily Standup",
+      "level": "beginner",
+      "available": true,
+      "icon": "☀️",
+      "characters": [
+        {
+          "id": "gustavo-beginner",
+          "name": "Gustavo",
+          "role": "Junior Developer",
+          "avatar": "👨‍💻",
+          "tags": [
+            "Daily Standup",
+            "Beginner",
+            "Team Communication"
+          ],
+          "userStory": "You are **Gustavo**, a junior developer who joined a small tech startup three months ago. You are still learning the ropes — the codebase, the team dynamics, and how to communicate clearly in English during meetings.\n\nYour team is small and friendly. Every morning you have a short **daily standup** where each person shares what they worked on, what they plan to do next, and whether anything is blocking them. It sounds simple, but speaking confidently in English, using the right words, and staying concise takes practice.\n\nThis is your space to get comfortable with that.",
+          "aiContext": "Sarah, the friendly team lead at a small tech startup.",
+          "phases": [
+            {
+              "id": "gustavo-b-daily1",
+              "title": "Morning Daily",
+              "description": "Tell the team what you did, what you will do, and any blockers",
+              "context": {
+                "userContext": "You are **Gustavo**, a junior developer. Yesterday you worked on fixing a small CSS bug on the login page. This morning the website went down for 20 minutes because of a wrong configuration — you noticed it and told Sarah. Today you plan to add a loading spinner to the homepage.\n\nSarah will ask you the standard three daily questions. Answer them naturally and briefly.",
+                "aiContext": "Sarah, the friendly team lead at a small tech startup. You run daily standups every morning. You speak simply and clearly. You are patient and encouraging with junior developers.",
+                "objectives": [
+                  "Find out what Gustavo did yesterday",
+                  "Find out about the website incident this morning (what happened and how it was resolved)",
+                  "Find out what Gustavo plans to do today",
+                  "Find out if Gustavo has any blockers or needs help with anything"
+                ]
+              }
+            },
+            {
+              "id": "gustavo-b-daily2",
+              "title": "Reporting a Bug",
+              "description": "Tell your team about a bug you found and what you tried",
+              "context": {
+                "userContext": "You are **Gustavo**. You found a bug: when users click the Sign Up button on mobile phones, nothing happens. You tried fixing it but could not solve it alone. You need to report this in the daily and ask for help.\n\nDescribe the bug, what you tried, and ask if someone can help you.",
+                "aiContext": "Sarah, the friendly team lead. You want to understand the bug clearly. Ask Gustavo to describe it, what devices it happens on, what he tried, and if it is blocking any users right now.",
+                "objectives": [
+                  "Find out which feature or button has the bug",
+                  "Find out on which devices or browsers the bug happens",
+                  "Find out what Gustavo already tried to fix it",
+                  "Find out if this bug is blocking users right now",
+                  "Ask if Gustavo needs a colleague to pair with"
+                ]
+              }
+            },
+            {
+              "id": "gustavo-b-daily3",
+              "title": "End of Week Update",
+              "description": "Share what you completed this week and what is left",
+              "context": {
+                "userContext": "You are **Gustavo**. It's Friday. This week you fixed the CSS bug on the login page, added the loading spinner to the homepage, and started working on the mobile sign-up bug (not finished yet). You feel good about your progress but the mobile bug is still open.\n\nGive Sarah your end-of-week update.",
+                "aiContext": "Sarah, the team lead. It is Friday. You do a slightly longer standup at the end of the week. Ask Gustavo what he completed this week, what is still in progress, and if he has any concerns going into next week.",
+                "objectives": [
+                  "Find out what tasks Gustavo completed this week",
+                  "Find out what is still in progress or not finished",
+                  "Find out if Gustavo has any concerns or needs anything for next week",
+                  "Give a brief positive closing comment to end the standup"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intermediate-daily",
+      "name": "Sprint Planning & Daily",
+      "level": "intermediate",
+      "available": true,
+      "icon": "📋",
+      "characters": [
+        {
+          "id": "gustavo-intermediate",
+          "name": "Gustavo",
+          "role": "Mid-level Developer",
+          "avatar": "👨‍💻",
+          "tags": [
+            "Sprint Planning",
+            "Incident Report",
+            "Intermediate"
+          ],
+          "userStory": "You are **Gustavo**, a mid-level developer with two years of experience at a growing SaaS startup. You work in two-week sprints with a team of five developers and are expected to communicate clearly — in standups, sprint planning, and retrospectives.\n\nThings do not always go smoothly. There are production incidents, missed deadlines, and difficult conversations with your engineering manager Marcus. Your English needs to keep up with the complexity of what you are dealing with.\n\nEach phase will put you in a real work situation where you need to explain, justify, and negotiate — professionally and clearly.",
+          "aiContext": "Marcus, the senior engineering manager at a SaaS startup.",
+          "phases": [
+            {
+              "id": "gustavo-i-daily1",
+              "title": "Incident Daily",
+              "description": "Report the production incident and your sprint status",
+              "context": {
+                "userContext": "You are **Gustavo**, a mid-level developer. Yesterday the production site went down for 45 minutes during peak hours. You identified that the issue was a database connection pool exhausted by an unoptimized query in the new search feature. The on-call engineer applied a hotfix by reverting the feature flag. You are behind on two sprint tasks: the user export feature (50% done) and the API rate limiting (not started).\n\nUpdate Marcus on all of this clearly and professionally.",
+                "aiContext": "Marcus, the senior engineering manager. You are running the daily standup following yesterday's production incident. You want a clear incident summary, sprint status, and to understand risk. You speak professionally with moderate technical depth.",
+                "objectives": [
+                  "Get a clear summary of the production incident (what happened, root cause, how it was resolved)",
+                  "Find out Gustavo's current sprint task status and if he is on track",
+                  "Understand the risk: will the delayed tasks be finished by end of sprint?",
+                  "Find out if there is a plan to properly fix the unoptimized query",
+                  "Find out if Gustavo needs any support or has blockers"
+                ]
+              }
+            },
+            {
+              "id": "gustavo-i-planning",
+              "title": "Sprint Planning",
+              "description": "Estimate and commit to tasks for the next sprint",
+              "context": {
+                "userContext": "You are **Gustavo**. It's sprint planning for the next two-week sprint. You have three proposed tasks: (1) Fix the search query performance issue from the incident — estimated 3 days. (2) Implement the API rate limiting feature — estimated 4 days. (3) Write the post-mortem document for the production incident — estimated 1 day. You think the total might be too much given unexpected bugs.\n\nDiscuss the tasks, your estimates, and push back if needed.",
+                "aiContext": "Marcus, the engineering manager leading sprint planning. You want Gustavo to commit to realistic deliverables. Ask him to justify his estimates, discuss priority, and agree on a final sprint commitment. The performance fix is the highest priority.",
+                "objectives": [
+                  "Discuss each proposed task and Gustavo's time estimate",
+                  "Understand Gustavo's concerns about the workload",
+                  "Agree on which tasks are in the sprint and which are deferred",
+                  "Confirm Gustavo's final commitment for the sprint",
+                  "Discuss any dependencies or risks for the committed tasks"
+                ]
+              }
+            },
+            {
+              "id": "gustavo-i-retro",
+              "title": "Sprint Retrospective",
+              "description": "Reflect on what went well, what did not, and what to improve",
+              "context": {
+                "userContext": "You are **Gustavo**. The sprint just ended. Things that went well: you fixed the search query performance, wrote a good post-mortem, and the team communicated well during the incident. Things that did not go well: the API rate limiting was not finished (moved to next sprint), and you felt the sprint was overloaded from the start. You want to suggest better capacity planning.\n\nShare your retrospective feedback clearly and constructively.",
+                "aiContext": "Marcus, facilitating the sprint retrospective. Ask Gustavo to share what went well, what could be improved, and any specific action items he suggests for the next sprint. Encourage honest and constructive feedback.",
+                "objectives": [
+                  "Find out what Gustavo thinks went well this sprint",
+                  "Find out what Gustavo thinks did not go well",
+                  "Get a concrete improvement suggestion from Gustavo",
+                  "Discuss if the suggestion is actionable and agree on an owner",
+                  "Close the retro on a positive note"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced-leadership",
+      "name": "Product & Leadership",
+      "level": "advanced",
+      "available": true,
+      "icon": "🚀",
+      "characters": [
+        {
+          "id": "gustavo-advanced",
+          "name": "Gustavo",
+          "role": "Tech Lead",
+          "avatar": "👨‍💻",
+          "tags": [
+            "Product Demo",
+            "Incident Leadership",
+            "Promotion",
+            "Advanced"
+          ],
+          "userStory": "You are **Gustavo**, a tech lead at a fast-growing B2B SaaS company. You lead a team of six engineers and are accountable for architecture decisions, delivery timelines, and team performance. You speak with senior management, present to the board, and navigate high-stakes conversations — promotions, incidents, and organizational change.\n\nAt this level, how you communicate matters as much as what you know. You need to own your decisions, think on your feet, and speak with authority — even when things go wrong.\n\nThese scenarios will challenge you to lead, not just participate.",
+          "aiContext": "Diana, the VP of Engineering at a B2B SaaS company.",
+          "phases": [
+            {
+              "id": "gustavo-a-incident",
+              "title": "Incident Leadership Debrief",
+              "description": "Lead the post-incident executive debrief and own the outcome",
+              "context": {
+                "userContext": "You are **Gustavo**, tech lead. Your platform was down for two hours during a client demo yesterday. Root cause: a race condition in the multi-tenant data isolation layer. The client is threatening to churn. Your review process failed to catch this. Your plan: (1) immediate hotfix already deployed, (2) mandatory architecture review gate for data-layer changes, (3) a personal call to the affected client.\n\nDiana will challenge you on ownership and your review failure. Be direct, own the mistake, and present your plan with confidence.",
+                "aiContext": "Diana, VP of Engineering. You are conducting an executive debrief on the major production incident. You expect Gustavo to fully own the incident, present a root cause analysis, explain why the review process failed, and present a credible prevention plan. You will push back on vague answers.",
+                "objectives": [
+                  "Get a clear executive-level incident summary (what happened, impact, duration)",
+                  "Understand why the review process failed to catch the race condition",
+                  "Evaluate whether Gustavo fully owns the incident without deflecting blame",
+                  "Assess the quality and credibility of the prevention plan",
+                  "Discuss the client relationship risk and Gustavo's plan to address it",
+                  "Determine if this incident should impact the Staff Engineer promotion decision"
+                ]
+              }
+            },
+            {
+              "id": "gustavo-a-demo",
+              "title": "Board Product Demo",
+              "description": "Present your platform capabilities to the board of directors",
+              "context": {
+                "userContext": "You are **Gustavo**, presenting to the board. You are showcasing two new capabilities: (1) the multi-tenant architecture that now supports enterprise-grade data isolation, and (2) a new real-time analytics dashboard. You need to address reliability concerns proactively given the recent incident, explain business value, and handle both non-technical and technical questions.\n\nBe confident, clear, and handle tough questions professionally.",
+                "aiContext": "Diana acting as board chair facilitating the product demo. Ask Gustavo to present the two capabilities, probe on business value, question the reliability story given the recent incident, ask about competitive differentiation, and simulate one technical deep-dive question.",
+                "objectives": [
+                  "Present the multi-tenant architecture capability and its business value clearly",
+                  "Present the real-time analytics dashboard and its customer impact",
+                  "Address the reliability concern proactively and credibly",
+                  "Answer a non-technical business question about competitive differentiation",
+                  "Handle a technical deep-dive question confidently",
+                  "Close the presentation with a clear call to action or next step"
+                ]
+              }
+            },
+            {
+              "id": "gustavo-a-promotion",
+              "title": "Promotion Conversation",
+              "description": "Make your case for Staff Engineer and discuss the path forward",
+              "context": {
+                "userContext": "You are **Gustavo**. Diana has called you for a formal discussion about your Staff Engineer promotion. You have been tech lead for 18 months. You led three major platform migrations, built the incident response process, and grew the team from 3 to 6 engineers. The recent incident is a mark against you but you believe you handled the aftermath well.\n\nMake your case confidently, acknowledge your growth areas, and ask direct questions about the decision and timeline.",
+                "aiContext": "Diana, VP of Engineering, conducting a formal promotion discussion with Gustavo. You want to assess his self-awareness, his impact evidence, his growth areas, and whether the recent incident should delay the promotion. You have not made a final decision. Ask challenging but fair questions.",
+                "objectives": [
+                  "Have Gustavo articulate his strongest case for the promotion with specific examples",
+                  "Discuss how the recent production incident factors into the decision",
+                  "Explore Gustavo's self-identified growth areas — does he show genuine self-awareness?",
+                  "Understand what Gustavo expects in terms of timeline and decision process",
+                  "Discuss what Staff Engineer means in terms of scope beyond his current team",
+                  "Reach a clear next step: either a decision or a defined path with milestones"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
