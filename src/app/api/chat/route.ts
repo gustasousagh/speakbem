@@ -2,7 +2,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
 
 const MODELS = ["gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
-const MAX_HISTORY = 10; // keep last N messages to limit token usage
+const MAX_HISTORY = 10;
 
 function isCapacityError(msg: string) {
   return msg.includes("503") || msg.includes("429") || msg.includes("overloaded") || msg.includes("high demand") || msg.includes("Too Many Requests") || msg.includes("quota");
@@ -35,7 +35,6 @@ export async function POST(req: Request) {
   };
 
   try {
-    // Step 1 — transcribe audio in isolation (no context, prevents hallucination)
     let transcription: string | undefined;
     if (audio) {
       transcription = await tryModels(apiKey, async (genAI, modelName) => {
@@ -48,7 +47,6 @@ export async function POST(req: Request) {
       });
     }
 
-    // Step 2 — character response with trimmed history to save tokens
     const trimmed = [messages[0], ...messages.slice(1).slice(-MAX_HISTORY)];
 
     const response = await tryModels(apiKey, async (genAI, modelName) => {
